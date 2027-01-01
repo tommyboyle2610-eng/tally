@@ -6,6 +6,10 @@ import { dayOf } from './dates'
 import { settingsOf, useStore } from './store'
 
 export const native = Capacitor.isNativePlatform()
+/** What to call the thing Tally is running on. */
+export const here = native ? 'phone' : 'browser'
+/** Room for side navigation and centered dialogs. Matches the breakpoint in styles.css. */
+export const wide = () => matchMedia('(min-width: 900px)').matches
 const quiet = (p: Promise<unknown>) => void p.catch(() => {})
 
 export const haptic = {

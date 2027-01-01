@@ -8,6 +8,7 @@ import { createRoot } from 'react-dom/client'
 import { App, CrashGuard, restoreLook } from './App'
 import { start } from './lib/cloud'
 import { startNotifications } from './lib/notify'
+import { native } from './lib/device'
 import { setErrorHandler } from './lib/store'
 import { startWidget } from './lib/widget'
 import './styles.css'
@@ -21,4 +22,5 @@ setErrorHandler((e) => {
 start()
 void startNotifications().catch(console.error)
 void startWidget().catch(console.error)
+if (!native && import.meta.env.PROD) void navigator.serviceWorker?.register('/sw.js').catch(console.error)
 createRoot(document.getElementById('root')!).render(<CrashGuard><App /></CrashGuard>)

@@ -50,6 +50,8 @@ Every theme has its own type, layout and artwork, in dark and light. Four of the
 
 **The home screen widget** shows the day's habits and tasks in your theme's colors. Tap one to tick it off, or tap the plus to add a task. Ticks made while Tally is closed reach your account the next time you open it. Add it from Settings, under Home screen.
 
+**In a browser**, Tally moves its navigation to the side and uses the whole width of a computer screen. You can install it from the browser's menu, and it opens offline.
+
 **Your data** works offline and syncs between devices when you sign in with Google or email. You can save everything to one backup file, restore it, or delete your account and all its data from Settings.
 
 <p>
@@ -78,6 +80,7 @@ Open the address it prints, usually `http://localhost:5173`, and narrow the wind
 | --- | --- |
 | Turn on accounts and sync with your own Firebase project | [Connect Firebase](docs/setup.md#connect-firebase) |
 | Install Tally on a phone | [Build the Android app](docs/setup.md#build-the-android-app) |
+| Put the web app online | [Put the web app online](docs/setup.md#put-the-web-app-online) |
 | Run the tests | [Run the tests](docs/setup.md#run-the-tests) |
 
 ## Project layout

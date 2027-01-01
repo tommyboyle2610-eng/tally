@@ -69,7 +69,7 @@ export function Progress({ today }: { today: string }) {
   const short = view.perHabit.filter((x) => x.done < x.total && !(x === best && x.done > 0)).reverse()
   const trend = view.month !== null && view.before !== null ? Math.round((view.month - view.before) * 100) : null
   return (
-    <div className="screen">
+    <div className="screen progress">
       <header><h1>Progress</h1></header>
       <section>
         <div className="small muted" style={{ marginBottom: 8 }}>Tasks and habits finished each day</div>

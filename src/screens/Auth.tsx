@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { authMessage, googleAvailable, resetPassword, signIn, signInWithGoogle, signUp } from '../lib/cloud'
+import { authMessage, resetPassword, signIn, signInWithGoogle, signUp } from '../lib/cloud'
 import { Tally, toast } from '../ui'
 
 export function Auth() {
@@ -16,7 +16,7 @@ export function Auth() {
     } catch (e) {
       console.error(e)
       // Closing Google's own window isn't an error worth showing.
-      if (!/cancel/i.test(String((e as Error).message))) setError(authMessage(e))
+      if (!/cancel|popup-closed/i.test(String((e as Error).message))) setError(authMessage(e))
     }
     setBusy(false)
   }
@@ -25,7 +25,7 @@ export function Auth() {
       <main style={{ alignContent: 'center' }}>
         <Tally count={5} height={56} />
         <div><h1>Tally</h1><p className="muted">Tasks and habits, kept in step on every device.</p></div>
-        {googleAvailable && <button className="btn wide" disabled={busy} onClick={() => run(signInWithGoogle)}>Continue with Google</button>}
+        <button className="btn wide" disabled={busy} onClick={() => run(signInWithGoogle)}>Continue with Google</button>
         <form className="stack" onSubmit={(e) => { e.preventDefault(); void run(() => (mode === 'in' ? signIn : signUp)(email.trim(), password)) }}>
           <div className="field"><label htmlFor="email">Email</label><input id="email" className="input" type="email" autoComplete="email" autoCapitalize="none" required value={email} onChange={(e) => setEmail(e.target.value)} enterKeyHint="next" /></div>
           <div className="field"><label htmlFor="pw">Password</label><input id="pw" className="input" type="password" autoComplete={mode === 'in' ? 'current-password' : 'new-password'} required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} enterKeyHint="go" /></div>

@@ -85,7 +85,7 @@ export function Today({ now, today, nav }: { now: Date; today: string; nav: Nav 
   }
 
   return (
-    <div className="screen">
+    <div className="screen today">
       <header>
         <div>
           <h1>{toDate(today).toLocaleDateString([], { weekday: 'long' })}</h1>
@@ -101,6 +101,8 @@ export function Today({ now, today, nav }: { now: Date; today: string; nav: Nav 
           <button className="icon-btn" aria-label="Not now" onClick={() => answer(false)}><X /></button>
         </div>
       )}
+      <div className="cols">
+      <div>
       <Hero theme={theme} finished={finished} total={total} finale={finale} />
       <HabitsToday theme={theme} habits={habits} today={today} entries={entries} burst={burst} onTap={tap} />
       {!habits.length && (
@@ -110,6 +112,8 @@ export function Today({ now, today, nav }: { now: Date; today: string; nav: Nav 
         </div>
       )}
 
+      </div>
+      <div>
       {weekday(today) === 0 && s.habits.some((h) => daysBetween(h.start, today) >= 3) && (
         <button className="banner" onClick={() => nav.go('progress')}>
           <div className="grow"><div style={{ fontWeight: 800 }}>Your week in review</div><div className="small muted">What went well and what slipped</div></div><ChevronRight />
@@ -144,6 +148,8 @@ export function Today({ now, today, nav }: { now: Date; today: string; nav: Nav 
           <ul className="list">{done.map((t) => <li key={t.id} className="card"><TaskRow task={t} today={today} lists={s.lists} showDay={false} onOpen={() => nav.editTask(t)} /></li>)}</ul>
         </section>
       )}
+      </div>
+      </div>
       {nav.layer(minutes && <MinutesSheet habit={minutes} today={today} value={entries.get(entryId(minutes.id, today))?.value ?? 0} onMet={() => setTimeout(() => celebrate(minutes), 200)} onClose={() => setMinutes(null)} />)}
       {nav.layer(sweep && <SweepSheet tasks={open} today={today} onClose={() => setSweep(false)} />)}
     </div>

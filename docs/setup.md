@@ -108,3 +108,17 @@ npx firebase-tools emulators:exec --only firestore --project demo-rules "npm run
 ```
 
 `npm run build` also checks the types before it builds.
+
+## Put the web app online
+
+Tally also runs as a website on phones, tablets and computers. It can be installed from the browser's menu, and it opens offline after the first visit. Reminders and the home screen widget only work in the Android app.
+
+These steps use Firebase Hosting, in the same project as your accounts and data. Fill in `.env.local` first, or the site will have no sign-in.
+
+```sh
+npm run build
+npx firebase-tools login
+npx firebase-tools deploy --only hosting --project your-project-id
+```
+
+The site opens at `https://your-project-id.web.app`, where Google sign-in works without further setup. For any other address, add it in the Firebase console under Authentication, Settings, Authorized domains.

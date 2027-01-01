@@ -1,12 +1,12 @@
 import { Capacitor } from '@capacitor/core'
 import { initializeApp } from 'firebase/app'
 import {
-  EmailAuthProvider, GoogleAuthProvider, connectAuthEmulator, deleteUser, reauthenticateWithCredential, createUserWithEmailAndPassword, indexedDBLocalPersistence, initializeAuth,
-  onAuthStateChanged, sendPasswordResetEmail, signInWithCredential, signInWithEmailAndPassword, signOut, type Auth,
+  EmailAuthProvider, GoogleAuthProvider, browserPopupRedirectResolver, connectAuthEmulator, deleteUser, reauthenticateWithCredential, reauthenticateWithPopup, createUserWithEmailAndPassword, indexedDBLocalPersistence, initializeAuth,
+  onAuthStateChanged, sendPasswordResetEmail, signInWithCredential, signInWithEmailAndPassword, signInWithPopup, signOut, type Auth,
 } from 'firebase/auth'
 import {
-  collection, connectFirestoreEmulator, doc, getDocsFromServer, initializeFirestore, onSnapshot, persistentLocalCache,
-  waitForPendingWrites, writeBatch, type Firestore,
+  clearIndexedDbPersistence, collection, connectFirestoreEmulator, doc, getDocsFromServer, initializeFirestore, onSnapshot, persistentLocalCache, persistentMultipleTabManager,
+  terminate, waitForPendingWrites, writeBatch, type Firestore,
 } from 'firebase/firestore'
 import {
   allWrites, clearLocal, emptyData, getState, hasAny, readLocal, reportError, setState, startLocal, useBackend, type Backend, type Write,
@@ -93,7 +93,7 @@ export function start() {
         },
   )
   auth = initializeAuth(app, { persistence: indexedDBLocalPersistence })
-  db = initializeFirestore(app, { localCache: persistentLocalCache(), ignoreUndefinedProperties: true })
+  db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }), ignoreUndefinedProperties: true })
   if (emulated) {
     connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true })
     connectFirestoreEmulator(db, '127.0.0.1', 8080)
@@ -108,20 +108,23 @@ export function start() {
 export const signIn = (email: string, password: string) => signInWithEmailAndPassword(auth, email, password)
 export const signUp = (email: string, password: string) => createUserWithEmailAndPassword(auth, email, password)
 export const resetPassword = (email: string) => sendPasswordResetEmail(auth, email)
-export const googleAvailable = Capacitor.isNativePlatform()
+const native = Capacitor.isNativePlatform()
 async function googleCredential() {
   const { FirebaseAuthentication } = await import('@capacitor-firebase/authentication')
   const { credential } = await FirebaseAuthentication.signInWithGoogle()
   if (!credential?.idToken) throw new Error('Google returned no sign-in token')
   return GoogleAuthProvider.credential(credential.idToken)
 }
-export const signInWithGoogle = async () => signInWithCredential(auth, await googleCredential())
+export const signInWithGoogle = async () =>
+  native ? signInWithCredential(auth, await googleCredential()) : signInWithPopup(auth, new GoogleAuthProvider(), browserPopupRedirectResolver)
 
 export const usesPassword = () => auth.currentUser?.providerData.some((p) => p.providerId === 'password') ?? false
 /** Deletes every document, then the account. Firebase only allows it right after signing in, so that comes first. */
 export async function deleteAccount(password?: string) {
   const user = auth.currentUser!
-  await reauthenticateWithCredential(user, password === undefined ? await googleCredential() : EmailAuthProvider.credential(user.email!, password))
+  if (password !== undefined) await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email!, password))
+  else if (native) await reauthenticateWithCredential(user, await googleCredential())
+  else await reauthenticateWithPopup(user, new GoogleAuthProvider(), browserPopupRedirectResolver)
   // Stop listening, or the emptying account would look like a new one and open setup.
   useBackend(null)
   try {
@@ -135,6 +138,20 @@ export async function deleteAccount(password?: string) {
     throw e
   }
   clearLocal()
+  await forget()
+}
+
+/** A browser may be shared, so signing out there also removes the offline copy of the data. */
+async function forget() {
+  if (native) return
+  try {
+    await terminate(db)
+    await clearIndexedDbPersistence(db)
+  } catch (e) {
+    // Another open tab still holds the copy.
+    console.error(e)
+  }
+  location.reload()
 }
 
 /** Resolves false when unsent changes are still waiting for a connection. */
@@ -143,7 +160,11 @@ export const allSent = () =>
     waitForPendingWrites(db).then(() => true),
     new Promise<boolean>((r) => setTimeout(() => r(false), 2500)),
   ])
-export const logOut = () => signOut(auth)
+/** `sent` is false when changes are still waiting; those must stay here or they would be lost. */
+export async function logOut(sent: boolean) {
+  await signOut(auth)
+  if (sent) await forget()
+}
 
 export const authMessage = (e: unknown) => {
   const code = (e as { code?: string }).code ?? ''
@@ -151,6 +172,8 @@ export const authMessage = (e: unknown) => {
   if (/email-already-in-use/.test(code)) return 'This email already has an account. Sign in instead.'
   if (/weak-password/.test(code)) return 'Use at least 6 characters for the password.'
   if (/invalid-email/.test(code)) return 'Enter a full email address, like name@example.com.'
+  if (/popup-blocked/.test(code)) return 'Your browser blocked Google’s window. Allow pop-ups for Tally, then try again.'
+  if (/unauthorized-domain/.test(code)) return 'Google sign-in isn’t set up for this web address yet. Use your email instead.'
   if (/network/.test(code)) return 'No connection. Signing in needs the internet; after that Tally works offline.'
   if (/too-many/.test(code)) return 'Too many attempts. Wait a few minutes, then try again.'
   return 'Sign-in didn’t finish. Try again.'

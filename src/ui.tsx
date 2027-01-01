@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { createStore } from './lib/mini'
 import type { Theme } from './lib/types'
 import { GLYPHS, SHOUTS } from './ThemeArt'
-import { haptic, useBack } from './lib/device'
+import { haptic, useBack, wide } from './lib/device'
 
 /** The theme on screen, which during setup is not saved yet. */
 export const themeNow = createStore<Theme>('buddies')
@@ -16,6 +16,8 @@ export const sheetSpring = { type: 'spring', stiffness: 420, damping: 32 } as co
 export function Sheet({ title, onClose, children, foot, dirty }: { title: string; onClose: () => void; dirty?: boolean; children: ReactNode; foot?: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null)
   const id = useId()
+  // Slides up from the bottom edge on phones; appears in place on wide screens.
+  const away = wide() ? { y: 16, opacity: 0 } : { y: '100%', opacity: 1 }
   useBack(onClose)
   useEffect(() => {
     const d = ref.current!
@@ -33,7 +35,7 @@ export function Sheet({ title, onClose, children, foot, dirty }: { title: string
   return (
     <dialog ref={ref} aria-labelledby={id} onCancel={(e) => { e.preventDefault(); onClose() }}>
       <motion.div className="scrim" onClick={() => dirty || onClose()} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }} />
-      <motion.div className="sheet" tabIndex={-1} initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%', transition: { duration: 0.2, ease: [0.32, 0.72, 0, 1] } }} transition={sheetSpring}>
+      <motion.div className="sheet" tabIndex={-1} initial={away} animate={{ y: 0, opacity: 1 }} exit={{ ...away, transition: { duration: 0.2, ease: [0.32, 0.72, 0, 1] } }} transition={sheetSpring}>
         <div className="sheet-head">
           <h2 id={id}>{title}</h2>
           <button type="button" className="icon-btn" aria-label="Close" onClick={onClose}><X /></button>

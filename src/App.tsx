@@ -76,7 +76,7 @@ function Waiting({ slow }: { slow: boolean }) {
     const t = setTimeout(() => setShow(true), 2500)
     return () => clearTimeout(t)
   }, [])
-  return <div className="setup"><main style={{ alignContent: 'center' }}>{show && <><h1>Getting your data</h1>{slow && <p className="muted">The first time on a phone needs the internet. After that Tally works offline.</p>}</>}</main></div>
+  return <div className="setup"><main style={{ alignContent: 'center' }}>{show && <><h1>Getting your data</h1>{slow && <p className="muted">The first time in a new place needs the internet. After that Tally works offline.</p>}</>}</main></div>
 }
 
 export function TabBar({ tab, onTab, onAdd }: { tab: Tab; onTab: (t: Tab) => void; onAdd: () => void }) {

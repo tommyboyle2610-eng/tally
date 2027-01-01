@@ -1,7 +1,7 @@
 import { ArrowLeft, Check } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { allSent, connected, logOut } from '../lib/cloud'
-import { haptic, native, useBack } from '../lib/device'
+import { haptic, here, native, useBack } from '../lib/device'
 import { askForReminders, exactAllowed, notificationsAllowed, openExactSetting } from '../lib/notify'
 import { saveSettings, settingsOf, useStore } from '../lib/store'
 import type { Accent, Settings as S, Theme } from '../lib/types'
@@ -66,7 +66,7 @@ export function LookPicker({ value, onChange }: Part) {
         ))}
       </div>
     </div>
-    <Chips label="Brightness" value={value.mode} onChange={(mode) => onChange({ mode })} options={[['dark', 'Dark'], ['light', 'Light'], ['system', 'Match phone']]} />
+    <Chips label="Brightness" value={value.mode} onChange={(mode) => onChange({ mode })} options={[['dark', 'Dark'], ['light', 'Light'], ['system', native ? 'Match phone' : 'Match device']]} />
     {/* Blank is one-color by design. */}
     {value.theme !== 'blank' && <div className="field">
       <span className="label">Accent</span>
@@ -108,7 +108,7 @@ export function SettingsScreen({ today, onClose, nav }: { today: string; onClose
     return () => document.removeEventListener('visibilitychange', check)
   }, [])
   const sync = {
-    local: 'Sync isn’t connected in this build. Everything stays on this phone.',
+    local: `Sync isn’t connected in this build. Everything stays in this ${here}.`,
     synced: 'Synced', saving: 'Saved here. Sends when you’re online.', error: 'Sync stopped. Close and reopen Tally to retry.',
   }[store.sync]
   return (
@@ -119,7 +119,7 @@ export function SettingsScreen({ today, onClose, nav }: { today: string; onClose
         <div className="empty">
           {store.email && <div className="cut" style={{ maxWidth: '100%' }}>{store.email}</div>}
           <div className={store.sync === 'error' ? 'error' : 'muted small'}>{sync}</div>
-          {connected && <button className="btn slim" onClick={async () => { if (await allSent()) await logOut(); else setConfirm(true) }}>Sign out</button>}
+          {connected && <button className="btn slim" onClick={async () => { if (await allSent()) await logOut(true); else setConfirm(true) }}>Sign out</button>}
         </div>
       </section>
       <section className="section stack"><h2>Look</h2><LookPicker value={s} onChange={saveSettings} /></section>
@@ -137,6 +137,7 @@ export function SettingsScreen({ today, onClose, nav }: { today: string; onClose
           }} />
         </div>
         {s.summaryAt && <input type="time" className="input" aria-label="Summary time" value={s.summaryAt} onChange={(e) => e.target.value && saveSettings({ summaryAt: e.target.value })} />}
+        {!native && <div className="small muted">Reminders go off on your Android phone, not in the browser. Open Tally there after changing one.</div>}
         {!allowed && wanted && (
           <div className="empty"><div className="small">Your reminders can’t appear because notifications are off for Tally on this phone.</div><button className="btn slim" onClick={async () => { const ok = await askForReminders(); setAllowed(ok); if (!ok) toast('Turn on notifications for Tally in Android settings') }}>Turn on notifications</button></div>
         )}
@@ -153,8 +154,8 @@ export function SettingsScreen({ today, onClose, nav }: { today: string; onClose
       </section>
       <DataSettings today={today} nav={nav} onGone={onClose} />
       {nav.layer(confirm && (
-        <Sheet title="Sign out with unsent changes?" onClose={() => setConfirm(false)} foot={<><button className="btn" onClick={() => setConfirm(false)}>Stay signed in</button><button className="btn primary" onClick={() => void logOut()}>Sign out</button></>}>
-          <p>Some changes haven’t reached your account yet. They stay on this phone and send the next time you sign in here.</p>
+        <Sheet title="Sign out with unsent changes?" onClose={() => setConfirm(false)} foot={<><button className="btn" onClick={() => setConfirm(false)}>Stay signed in</button><button className="btn primary" onClick={() => void logOut(false)}>Sign out</button></>}>
+          <p>Some changes haven’t reached your account yet. They stay in this {here} and send the next time you sign in here.</p>
         </Sheet>
       ))}
     </div>

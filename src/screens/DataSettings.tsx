@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { parseBackup, replaceAll, saveBackup } from '../lib/backup'
 import { connected, deleteAccount, usesPassword } from '../lib/cloud'
-import { haptic } from '../lib/device'
+import { haptic, native } from '../lib/device'
 import { clearLocal, startLocal, useStore } from '../lib/store'
 import { dayInline, iso } from '../lib/dates'
 import { Sheet, toast } from '../ui'
@@ -70,7 +70,7 @@ export function DataSettings({ today, nav, onGone }: { today: string; nav: Nav; 
   return (
     <section className="section stack">
       <h2>Your data</h2>
-      <div className="small muted">A backup is one file with everything in Tally. Keep it somewhere other than this phone.</div>
+      <div className="small muted">A backup is one file with everything in Tally. Keep it somewhere other than this {native ? 'phone' : 'computer'}.</div>
       <div className="small">{last ? `Last backup: ${dayInline(last, today)}` : 'No backup saved yet'}</div>
       <div className="row">
         <button className="btn grow" onClick={save}>Save a backup</button>
