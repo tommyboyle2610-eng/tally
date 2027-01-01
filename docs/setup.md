@@ -102,8 +102,8 @@ The Android app looks at this repository's newest GitHub release, at most twice 
 3. Create the release. The tag is `v` plus the `versionName`, and people see the notes in the app, so write them for users:
 
 ```sh
-cp android/app/build/outputs/apk/release/app-release.apk tally-1.2.apk
-gh release create v1.2 tally-1.2.apk --title "Tally 1.2" --notes "What changed"
+cp android/app/build/outputs/apk/release/app-release.apk tally-1.3.apk
+gh release create v1.3 tally-1.3.apk --title "Tally 1.3" --notes "What changed"
 ```
 
 In a fork, put your own repository's address in `src/lib/update.ts` and `PhonePlugin.java`. The app installs updates from that address only.
