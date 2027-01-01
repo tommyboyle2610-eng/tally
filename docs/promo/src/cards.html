@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- 1080 x 1920. Pick a card with ?card=quick-add, habits, progress, evening, comic or blank. -->
+<meta charset="utf-8"><title>Tally feature cards</title><link rel="stylesheet" href="promo.css">
+<style>
+  body { width: 1080px; height: 1920px; background: none; }
+  section { position: absolute; inset: 0; overflow: hidden; }
+  section:not(.on) { display: none; }
+  h1 { position: absolute; left: 90px; right: 90px; top: 104px; font-size: 118px; }
+  p { position: absolute; left: 94px; right: 120px; top: 372px; font-size: 44px; line-height: 1.28; text-wrap: pretty; }
+  .quick-add { background: #2f3a86; color: #f3f4ff; }
+  .habits { background: #9fdcff; color: #1d2f4a; }
+  .progress { background: #ffc83d; color: #3d2800; }
+  .evening { background: #121838; color: #f3f4ff; }
+  .comic { color: #111; font-family: 'Comic Neue'; font-weight: 700; background: radial-gradient(#e9b900 5.5px, transparent 6.5px) 0 0 / 30px 30px #ffe14d; }
+  .comic h1 { font: 176px/0.94 Bangers; letter-spacing: 0.01em; rotate: -3deg; top: 84px; }
+  .comic p { top: 450px; }
+  .comic [data-shot] { rotate: 3deg; }
+  .blank { background: #e9e9e9; color: #000; font-family: Hanken; font-weight: 400; }
+  .blank h1 { font-weight: 300; letter-spacing: -0.035em; }
+</style>
+<section class="quick-add">
+  <svg class="art" viewBox="0 0 1080 1920"><path d="M0 1240Q380 1080 700 1210T1080 1170V1920H0Z" fill="#4da565"/></svg>
+  <h1>Type it the way you’d say it</h1>
+  <p>Tally picks out the day, the time, the repeat and the priority.</p>
+  <div data-buddy="2 awake" style="--w:270px;left:690px;top:524px"></div>
+  <div data-shot="quick-add" data-screen="quick" style="--w:820px;left:130px;top:742px"></div>
+</section>
+<section class="habits">
+  <svg class="art" viewBox="0 0 1080 1920"><path d="M0 800Q540 720 1080 800V1920H0Z" fill="#6fc07f"/><path d="M0 1500Q400 1380 1080 1500V1920H0Z" fill="#4da565"/></svg>
+  <h1>Your habits have faces</h1>
+  <p>Asleep until you start, awake part way through, delighted when you’re done.</p>
+  <div data-buddy="0 asleep" style="--w:250px;left:110px;top:606px"></div>
+  <div data-buddy="0 awake" style="--w:250px;left:415px;top:606px"></div>
+  <div data-buddy="0 happy" style="--w:250px;left:720px;top:606px"></div>
+  <div data-shot="today-buddies-light" style="--w:740px;left:170px;top:890px"></div>
+</section>
+<section class="progress">
+  <svg class="art" viewBox="0 0 1080 1920"><circle cx="540" cy="1010" r="470" fill="#ffe08a"/><path d="M0 1560Q380 1420 700 1530T1080 1480V1920H0Z" fill="#4da565"/></svg>
+  <h1>Watch the weeks fill in</h1>
+  <p>A 16-week heatmap, a weekly recap, completion rates and every streak.</p>
+  <div data-shot="progress-dark" style="--w:800px;left:140px;top:590px"></div>
+</section>
+<section class="evening">
+  <svg class="art" viewBox="0 0 1080 1920"><circle cx="880" cy="650" r="120" fill="#f3f4ff"/><circle cx="830" cy="620" r="108" fill="#121838"/><path d="M0 940Q380 800 700 910T1080 860V1920H0Z" fill="#2a5f4a"/></svg>
+  <h1>Sweep up before bed</h1>
+  <p>Go through what’s left, one task at a time. Move it, finish it or drop it.</p>
+  <div data-buddy="4 asleep" style="--w:220px;left:110px;top:690px"></div>
+  <div data-buddy="1 asleep" style="--w:220px;left:350px;top:672px"></div>
+  <div data-shot="evening-sweep-short" data-screen="sweep" style="--w:780px;left:150px;top:880px"></div>
+</section>
+<section class="comic">
+  <h1>This theme goes pow</h1>
+  <p>Comic is one of five themes. Each has its own type, layout and artwork.</p>
+  <div data-shot="today-comic-light" style="--w:800px;left:140px;top:630px"></div>
+</section>
+<section class="blank">
+  <h1>This one is just words</h1>
+  <p>Blank drops the pictures, the color and the boxes.</p>
+  <div data-shot="today-blank-light" style="--w:800px;left:140px;top:590px"></div>
+</section>
+<script src="promo.js"></script>
+<script>document.querySelector('.' + (new URLSearchParams(location.search).get('card') ?? 'quick-add')).classList.add('on')</script>

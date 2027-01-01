@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- 2000 x 1000. Each strip uses its theme's own background, type and accent. -->
+<meta charset="utf-8"><title>Tally themes</title><link rel="stylesheet" href="promo.css">
+<style>
+  body { width: 2000px; height: 1000px; display: grid; grid-template-columns: repeat(5, 1fr); }
+  section { position: relative; overflow: hidden; padding: 58px 48px; }
+  h2 { font-size: 72px; height: 76px; display: flex; align-items: center; }
+  p { margin-top: 14px; font-size: 27px; }
+  section > [data-shot] { left: 48px; top: 232px; --w: 304px; }
+  .buddies { background: #9fdcff; color: #1d2f4a; }
+  .slate { background: #26344a; color: #e9eff7; font-family: Nunito; }
+  .slate h2 { font-weight: 800; }
+  .bloc { background: #ff8f7e; color: #000; font-family: Archivo; }
+  .bloc h2 { font-weight: 800; font-stretch: 125%; letter-spacing: -0.04em; }
+  .comic { color: #111; font-family: 'Comic Neue'; font-weight: 700; background: radial-gradient(#e9b900 3.4px, transparent 4px) 0 0 / 18px 18px #ffe14d; }
+  .comic h2 { font: 82px Bangers; letter-spacing: 0.01em; }
+  .blank { background: #e9e9e9; color: #000; font-family: Hanken; font-weight: 400; }
+  .blank h2 { font-weight: 300; }
+</style>
+<section class="buddies"><h2>Buddies</h2><p>Habits with faces</p><div data-shot="today-buddies-light"></div></section>
+<section class="slate"><h2>Slate</h2><p>Rings that fill up</p><div data-shot="today-slate-dark"></div></section>
+<section class="bloc"><h2>Bloc</h2><p>Shapes and color</p><div data-shot="today-bloc-dark"></div></section>
+<section class="comic"><h2>Comic</h2><p>Ink, dots and POW</p><div data-shot="today-comic-light"></div></section>
+<section class="blank"><h2>Blank</h2><p>Words, nothing else</p><div data-shot="today-blank-light"></div></section>
+<script src="promo.js"></script>
