@@ -48,6 +48,8 @@ Every theme has its own type, layout and artwork, in dark and light. Four of the
 
 **Reminders** arrive on time or up to a day ahead. You can mark a task done or snooze it from the notification, and a morning summary can list what the day holds.
 
+**The home screen widget** shows the day's habits and tasks in your theme's colors. Tap one to tick it off, or tap the plus to add a task. Ticks made while Tally is closed reach your account the next time you open it. Add it from Settings, under Home screen.
+
 **Your data** works offline and syncs between devices when you sign in with Google or email. You can save everything to one backup file, restore it, or delete your account and all its data from Settings.
 
 <p>
@@ -85,7 +87,7 @@ Tally is React 19 and TypeScript, built with Vite and wrapped for Android with C
 ```
 src/             The app: shared components and styles
 src/screens/     Today, Tasks, Habits, Progress, Settings, sign-in and the intro
-src/lib/         Logic: storage, sync, dates, streaks, quick add, notifications, backup
+src/lib/         Logic: storage, sync, dates, streaks, quick add, notifications, widget, backup
 android/         The Android project
 tests/           Unit tests, plus tests for the database rules
 firestore.rules  Who can read and write what in the database
