@@ -14,6 +14,7 @@ import { Setup } from './screens/Setup'
 import { Tasks } from './screens/Tasks'
 import { Today } from './screens/Today'
 import { TaskSheet, type TaskDraft } from './TaskSheet'
+import { UpdatePrompt } from './UpdatePrompt'
 import { spring, themeNow, toast, Toasts } from './ui'
 
 const TABS = [['today', 'Today', CalendarCheck], ['tasks', 'Tasks', ListTodo], ['habits', 'Habits', Repeat2], ['progress', 'Progress', ChartNoAxesColumn]] as const
@@ -145,6 +146,8 @@ function Main() {
       <TabBar tab={tab} onTab={setTab} onAdd={tab === 'habits' ? nav.addHabit : nav.addTask} />
       {nav.layer(open?.kind === 'task' && <TaskSheet key="task" draft={open.draft} task={open.task} siblings={open.siblings} today={today} listId={tab === 'tasks' ? listId : null} onClose={close} />)}
       {nav.layer(open?.kind === 'habit' && <HabitSheet key="habit" draft={open.draft} habit={open.habit} siblings={open.siblings} today={today} onClose={close} />)}
+      {/* Waits for an open sheet, so nobody is interrupted mid-edit. */}
+      {!open && <UpdatePrompt nav={nav} />}
     </>
   )
 }

@@ -111,10 +111,10 @@ public class TallyWidget extends AppWidgetProvider {
         paints.image(views, R.id.widget_add_plus, "ink");
         views.setImageViewResource(R.id.widget_add_bg, paints.square ? R.drawable.widget_square : R.drawable.widget_circle);
 
-        Intent open = new Intent(context, MainActivity.class).setAction(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        Intent open = new Intent(context, AppActivity.class).setAction(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         PendingIntent launch = PendingIntent.getActivity(context, 0, open, FLAGS);
         views.setOnClickPendingIntent(R.id.widget_root, launch);
-        views.setOnClickPendingIntent(R.id.widget_add, PendingIntent.getActivity(context, 0, new Intent(context, MainActivity.class).setAction(ADD).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), FLAGS));
+        views.setOnClickPendingIntent(R.id.widget_add, PendingIntent.getActivity(context, 0, new Intent(context, AppActivity.class).setAction(ADD).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), FLAGS));
 
         views.removeAllViews(R.id.widget_rows);
         if (day == null) {

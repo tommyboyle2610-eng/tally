@@ -10,7 +10,9 @@ import { Shape } from '../Scenes'
 import { Chips, Choices, Sheet, toast, Toggle } from '../ui'
 import { timeLabel } from '../lib/dates'
 import { isDark, type Nav } from '../App'
+import { UpdatePrompt } from '../UpdatePrompt'
 import { DataSettings } from './DataSettings'
+import { AppVersion, IconPicker, ReminderSound } from './PhoneSettings'
 
 export const ACCENTS: [Accent, string, string, string][] = [
   ['amber', 'Amber', '#f5b83d', '#855400'], ['ice', 'Ice blue', '#74cbf5', '#0a6390'], ['coral', 'Coral', '#ff8f7e', '#b03a29'],
@@ -125,6 +127,7 @@ export function SettingsScreen({ today, onClose, nav }: { today: string; onClose
       <section className="section stack"><h2>Look</h2><LookPicker value={s} onChange={saveSettings} /></section>
       {native && <section className="section stack">
         <h2>Home screen</h2>
+        <IconPicker />
         <div className="empty"><div className="small">See today’s habits and tasks on your home screen, and tick them off there.</div><button className="btn slim" onClick={async () => { if (!(await pinWidget())) toast('Hold an empty spot on your home screen, then choose Widgets') }}>Add the widget</button></div>
       </section>}
       <section className="section stack">
@@ -137,6 +140,7 @@ export function SettingsScreen({ today, onClose, nav }: { today: string; onClose
           }} />
         </div>
         {s.summaryAt && <input type="time" className="input" aria-label="Summary time" value={s.summaryAt} onChange={(e) => e.target.value && saveSettings({ summaryAt: e.target.value })} />}
+        {native && <ReminderSound />}
         {!native && <div className="small muted">Reminders go off on your Android phone, not in the browser. Open Tally there after changing one.</div>}
         {!allowed && wanted && (
           <div className="empty"><div className="small">Your reminders can’t appear because notifications are off for Tally on this phone.</div><button className="btn slim" onClick={async () => { const ok = await askForReminders(); setAllowed(ok); if (!ok) toast('Turn on notifications for Tally in Android settings') }}>Turn on notifications</button></div>
@@ -153,6 +157,8 @@ export function SettingsScreen({ today, onClose, nav }: { today: string; onClose
         <Chips label="My day ends at" value={s.dayEnd} onChange={(dayEnd) => saveSettings({ dayEnd })} options={[0, 1, 2, 3, 4].map((h) => [h, h ? timeLabel(`0${h}:00`) : 'Midnight'])} />
       </section>
       <DataSettings today={today} nav={nav} onGone={onClose} />
+      {native && <AppVersion />}
+      {native && <UpdatePrompt nav={nav} />}
       {nav.layer(confirm && (
         <Sheet title="Sign out with unsent changes?" onClose={() => setConfirm(false)} foot={<><button className="btn" onClick={() => setConfirm(false)}>Stay signed in</button><button className="btn primary" onClick={() => void logOut(false)}>Sign out</button></>}>
           <p>Some changes haven’t reached your account yet. They stay in this {here} and send the next time you sign in here.</p>

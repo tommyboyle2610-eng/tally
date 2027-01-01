@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="ic_launcher_background">#121A26</color>
+    <color name="ic_buddy">#A0DCFF</color>
+    <color name="ic_bloc">#F5B83D</color>
+    <color name="ic_comic">#FFE14D</color>
+    <color name="ic_blank">#FFFFFF</color>
 </resources>

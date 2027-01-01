@@ -93,6 +93,21 @@ The path in `storeFile` is relative to the `android` folder, and the key must us
 
 Keep the key and its password somewhere safe. Android only accepts an update signed with the same key as the installed app. Git ignores `keystore.properties` and `*.keystore`, so neither is ever committed.
 
+### Publish an update
+
+The Android app looks at this repository's newest GitHub release, at most twice a day, and offers it when its version is higher than the installed one. To publish one:
+
+1. Raise `versionCode` and `versionName` in `android/app/build.gradle`. Android refuses an update whose `versionCode` is lower than the installed one.
+2. Build the release APK with the four commands above, using `assembleRelease`, and sign it with the same key as before.
+3. Create the release. The tag is `v` plus the `versionName`, and people see the notes in the app, so write them for users:
+
+```sh
+cp android/app/build/outputs/apk/release/app-release.apk tally-1.2.apk
+gh release create v1.2 tally-1.2.apk --title "Tally 1.2" --notes "What changed"
+```
+
+In a fork, put your own repository's address in `src/lib/update.ts` and `PhonePlugin.java`. The app installs updates from that address only.
+
 ## Run the tests
 
 The unit tests need nothing beyond `npm install`:

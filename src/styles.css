@@ -200,6 +200,11 @@ textarea.input { resize: none; min-height: 92px; }
 .choice { width: 100%; text-align: left; padding: 14px 18px; border-radius: var(--r); background: var(--surface); border: 2.5px solid transparent; }
 .sheet .choice { background: var(--raised); }
 .choice[aria-checked='true'] { border-color: var(--accent); }
+.icons { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.icon { display: grid; justify-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.icon img { width: 100%; max-width: 60px; padding: 4px; border: 3px solid transparent; border-radius: 18px; }
+.icon[aria-checked='true'] { color: var(--text); }
+.icon[aria-checked='true'] img { border-color: var(--accent); }
 .swatches { display: flex; justify-content: space-between; max-width: 320px; }
 .swatch { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; color: var(--ink); }
 

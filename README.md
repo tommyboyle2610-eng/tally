@@ -50,6 +50,8 @@ Every theme has its own type, layout and artwork, in dark and light. Four of the
 
 **The home screen widget** shows the day's habits and tasks in your theme's colors. Tap one to tick it off, or tap the plus to add a task. Ticks made while Tally is closed reach your account the next time you open it. Add it from Settings, under Home screen.
 
+**On your phone**, reminders play Tally's own chime, you can choose between five app icons, and Tally tells you when there is a new version.
+
 **In a browser**, Tally moves its navigation to the side and uses the whole width of a computer screen. You can install it from the browser's menu, and it opens offline.
 
 **Your data** works offline and syncs between devices when you sign in with Google or email. You can save everything to one backup file, restore it, or delete your account and all its data from Settings.

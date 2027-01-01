@@ -5,6 +5,9 @@ import { native } from './device'
 import { dayStatus, isScheduled } from './habits'
 import { getState, settingsOf, subscribe, type State } from './store'
 
+/** Android fixes a channel's sound when it is made, so a new sound needs a new channel. */
+export const CHANNEL = 'tally-chime'
+const OLD_CHANNEL = 'reminders'
 const SNOOZE_KEY = 'tally-snooze'
 const SNOOZE_MIN = 30
 const ASKED_KEY = 'tally-asked'
@@ -32,7 +35,7 @@ export function plan(s: State, now: Date, snoozed: Record<string, number>): Loca
   const entries = new Map(s.entries.map((e) => [e.id, e]))
   const add = (key: string, when: Date, title: string, body: string, extra: object, actionTypeId?: string) => {
     if (when > now)
-      out.push({ id: hash(key), title, body, extra, actionTypeId, channelId: 'reminders', schedule: { at: when, allowWhileIdle: true } })
+      out.push({ id: hash(key), title, body, extra, actionTypeId, channelId: CHANNEL, schedule: { at: when, allowWhileIdle: true } })
   }
   for (const t of s.tasks) {
     if (t.done) continue
@@ -86,11 +89,13 @@ async function reschedule() {
   // Asking for exact alarms without the permission makes the plugin open Android settings by itself.
   const isExactNotification = await exactAllowed()
   if (next.length) await LocalNotifications.schedule({ notifications: next.map((n) => ({ ...n, isExactNotification })) })
+  // Only now does nothing point at the old channel; Android drops reminders whose channel is gone.
+  await LocalNotifications.deleteChannel({ id: OLD_CHANNEL })
 }
 
 export async function startNotifications() {
   if (!native) return
-  await LocalNotifications.createChannel({ id: 'reminders', name: 'Reminders', importance: 4, vibration: true })
+  await LocalNotifications.createChannel({ id: CHANNEL, name: 'Reminders', importance: 4, vibration: true, sound: 'tally.wav' })
   const snooze = { id: 'snooze', title: `Snooze ${SNOOZE_MIN} min` }
   await LocalNotifications.registerActionTypes({
     types: [
@@ -139,6 +144,10 @@ export async function askForReminders() {
   if (p.display !== 'granted') p = await LocalNotifications.requestPermissions()
   return p.display === 'granted'
 }
+
+/** Shows a reminder straight away, so the sound can be heard. */
+export const testReminder = () =>
+  LocalNotifications.schedule({ notifications: [{ id: hash('test'), title: 'This is how Tally sounds', body: 'Reminders arrive like this.', channelId: CHANNEL }] })
 
 export const notificationsAllowed = async () => !native || (await LocalNotifications.checkPermissions()).display === 'granted'
 export const exactAllowed = async () =>
