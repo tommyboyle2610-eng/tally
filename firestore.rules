@@ -1,0 +1,78 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Everything lives under the owner's own user id. Nothing is shared.
+    match /users/{uid} {
+      function owns() { return request.auth != null && request.auth.uid == uid; }
+      function d() { return request.resource.data; }
+      function text(v, max) { return v is string && v.size() <= max; }
+      function day(v) { return v is string && v.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$'); }
+      function clock(v) { return v is string && v.matches('^[0-2][0-9]:[0-5][0-9]$'); }
+
+      match /tasks/{id} {
+        allow read, delete: if owns();
+        allow create, update: if owns() && d().id == id
+          && d().keys().hasOnly(['id','title','due','time','priority','notes','subtasks','repeat','listId','remind','remindBefore','done','doneAt','nextId','monthDay','order'])
+          && text(d().title, 500) && d().title.size() > 0
+          && (d().due == null || day(d().due))
+          && (d().time == null || clock(d().time))
+          && d().priority is int && d().priority >= 0 && d().priority <= 3
+          && text(d().notes, 10000)
+          && d().subtasks is list && d().subtasks.size() <= 100
+          && d().repeat in ['none','daily','weekdays','weekly','monthly']
+          && (d().listId == null || text(d().listId, 64))
+          && (!('remindBefore' in d()) || (d().remindBefore is int && d().remindBefore >= 0 && d().remindBefore <= 1440))
+          && d().remind is bool && d().done is bool
+          && (d().doneAt == null || d().doneAt is number)
+          && (d().nextId == null || text(d().nextId, 64))
+          && (d().get('monthDay', null) == null || (d().monthDay is int && d().monthDay >= 1 && d().monthDay <= 31))
+          && d().order is number;
+      }
+      match /habits/{id} {
+        allow read, delete: if owns();
+        allow create, update: if owns() && d().id == id
+          && d().keys().hasOnly(['id','name','type','target','schedule','start','remindAt','pauses','order','hue'])
+          && text(d().name, 200) && d().name.size() > 0
+          && d().type in ['check','minutes','quit']
+          && d().target is number && d().target >= 1 && d().target <= 1440
+          && d().schedule is map && d().schedule.size() <= 2
+          && d().schedule.kind in ['daily','weekdays','every']
+          && day(d().start)
+          && (d().remindAt == null || clock(d().remindAt))
+          && d().pauses is list && d().pauses.size() <= 500
+          && (!('hue' in d()) || (d().hue is int && d().hue >= 0 && d().hue < 5))
+          && d().order is number;
+      }
+      match /entries/{id} {
+        allow read, delete: if owns();
+        allow create, update: if owns() && d().id == id
+          && d().keys().hasOnly(['id','habitId','date','value','kind'])
+          && text(d().habitId, 64) && day(d().date)
+          && id == d().habitId + '_' + d().date
+          && d().value is number && d().value >= 0 && d().value <= 1440
+          && d().kind in ['log','rest','slip'];
+      }
+      match /lists/{id} {
+        allow read, delete: if owns();
+        allow create, update: if owns() && d().id == id
+          && d().keys().hasOnly(['id','name','color','order'])
+          && text(d().name, 100) && d().name.size() > 0
+          && text(d().color, 20) && d().order is number;
+      }
+      match /meta/settings {
+        allow read, delete: if owns();
+        allow create, update: if owns() && d().id == 'settings'
+          && d().keys().hasOnly(['id','theme','tone','mode','accent','taskDetail','summaryAt','dayEnd'])
+          && d().tone in ['gentle','motivating','strict','silent']
+          && d().get('theme', 'buddies') in ['buddies','slate','bloc','comic','blank']
+          && d().mode in ['dark','light','system']
+          && d().accent in ['amber','ice','coral','mint','violet']
+          && d().taskDetail in ['full','medium','bare']
+          && (!('dayEnd' in d()) || (d().dayEnd is int && d().dayEnd >= 0 && d().dayEnd <= 4))
+          && (d().summaryAt == null || clock(d().summaryAt));
+      }
+      // The app listens to the whole meta collection, which only ever holds settings.
+      match /meta/{id} { allow read: if owns(); }
+    }
+  }
+}

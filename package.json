@@ -1,0 +1,43 @@
+{
+  "name": "tally",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run --exclude tests/emulator",
+    "test:rules": "vitest run tests/emulator"
+  },
+  "dependencies": {
+    "@capacitor-firebase/authentication": "^9.0.0",
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/keyboard": "^9.0.0",
+    "@capacitor/local-notifications": "^9.0.1",
+    "@fontsource-variable/archivo": "^6.0.3",
+    "@fontsource-variable/fredoka": "^6.0.1",
+    "@fontsource-variable/hanken-grotesk": "^6.0.2",
+    "@fontsource-variable/nunito": "^6.0.2",
+    "@fontsource/bangers": "^6.0.2",
+    "@fontsource/comic-neue": "^6.0.0",
+    "firebase": "^13.5.1",
+    "lucide-react": "^1.98.0",
+    "motion": "^15.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

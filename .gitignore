@@ -1,0 +1,15 @@
+node_modules
+dist
+.env.local
+*.keystore
+keystore.properties
+firestore-debug.log
+
+# Private or personal: signing key, Firebase config, local tools
+google-services.json
+.env.*
+!.env.example
+*.log
+.claude/
+skills-lock.json
+archive/
