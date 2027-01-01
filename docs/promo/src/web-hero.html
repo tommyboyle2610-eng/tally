@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- 1600 x 800, for the tally-web repository. Pass the folder with its screenshots as ?shots=. -->
+<meta charset="utf-8"><title>Tally on the web</title><link rel="stylesheet" href="promo.css">
+<style>
+  body { width: 1600px; height: 800px; }
+  h1 { position: absolute; left: 84px; top: 84px; font-size: 176px; letter-spacing: -0.035em; }
+  p { position: absolute; left: 92px; top: 284px; width: 430px; font-size: 42px; line-height: 1.22; }
+  .window { position: absolute; left: 612px; top: 74px; width: 920px; padding: 40px 10px 10px; border-radius: 22px; background: #0b0d18; }
+  .window::before { content: ''; position: absolute; left: 22px; top: 14px; width: 13px; height: 13px; border-radius: 50%; background: #ff8f7e; box-shadow: 22px 0 #f5b83d, 44px 0 #6edcaa; }
+  .window img { display: block; width: 100%; border-radius: 13px; }
+</style>
+<svg class="art" viewBox="0 0 1600 800">
+  <g fill="#fff" opacity=".75"><rect x="420" y="74" width="150" height="40" rx="20"/><rect x="456" y="50" width="72" height="56" rx="28"/></g>
+  <path d="M0 620Q380 480 850 600T1600 530V800H0Z" fill="#6fc07f"/>
+</svg>
+<h1>Tally</h1>
+<p>Your to-dos and habits, in any browser</p>
+<div class="window"><img alt=""></div>
+<svg class="art" viewBox="0 0 1600 800"><path d="M0 704Q300 640 640 700T1180 712 1600 680V800H0Z" fill="#4da565"/></svg>
+<div data-buddy="0 happy" style="--w:140px;left:64px;top:566px"></div>
+<div data-buddy="1 awake" style="--w:130px;left:224px;top:562px"></div>
+<div data-buddy="2 happy" style="--w:140px;left:376px;top:566px"></div>
+<div data-buddy="3 cool" style="--w:132px;left:540px;top:594px"></div>
+<div data-buddy="4 asleep" style="--w:124px;left:1400px;top:600px"></div>
+<script src="promo.js"></script>
+<script>document.querySelector('.window img').src = new URLSearchParams(location.search).get('shots') + '/buddies' + (mode === 'light' ? '-light' : '') + '.png'</script>

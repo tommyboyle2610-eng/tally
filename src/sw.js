@@ -15,6 +15,6 @@ self.addEventListener('fetch', (e) => {
   // Firebase serves its own sign-in pages under /__/, and its data never passes through here.
   if (e.request.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/__/')) return
   // Online, the page is always the newest; built files never change under the same name.
-  if (e.request.mode === 'navigate') e.respondWith(fetch(e.request).catch(() => caches.match('/')))
+  if (e.request.mode === 'navigate') e.respondWith(fetch(e.request).catch(() => caches.match(FILES[0])))
   else e.respondWith(caches.match(e.request).then((hit) => hit ?? fetch(e.request)))
 })

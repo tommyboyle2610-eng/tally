@@ -22,5 +22,5 @@ setErrorHandler((e) => {
 start()
 void startNotifications().catch(console.error)
 void startWidget().catch(console.error)
-if (!native && import.meta.env.PROD) void navigator.serviceWorker?.register('/sw.js').catch(console.error)
+if (!native && import.meta.env.PROD) void navigator.serviceWorker?.register(`${import.meta.env.BASE_URL}sw.js`).catch(console.error)
 createRoot(document.getElementById('root')!).render(<CrashGuard><App /></CrashGuard>)
