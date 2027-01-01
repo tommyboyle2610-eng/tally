@@ -4,6 +4,7 @@ import { Component, Fragment, useEffect, useMemo, useState, type ReactNode } fro
 import { haptic, setBars, useBack, useNow } from './lib/device'
 import { settingsOf, useStore } from './lib/store'
 import { defaultSettings, knownLook, type Habit, type Settings, type Task } from './lib/types'
+import { onWidgetAdd } from './lib/widget'
 import { HabitSheet } from './HabitSheet'
 import { Auth } from './screens/Auth'
 import { Habits } from './screens/Habits'
@@ -122,6 +123,8 @@ function Main() {
     editHabit: (habit, siblings) => setOpen({ kind: 'habit', habit, siblings }),
     layer: (sheet) => <AnimatePresence>{sheet}</AnimatePresence>,
   }), [])
+
+  useEffect(() => onWidgetAdd(() => { setSettings(false); setTab('today'); setOpen({ kind: 'task' }) }), [])
 
   if (isNew) return <Setup today={today} />
   if (settings) return <SettingsScreen today={today} nav={nav} onClose={() => setSettings(false)} />

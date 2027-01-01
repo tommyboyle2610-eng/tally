@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_about">Today’s habits and tasks. Tap one to tick it off.</string>
+    <string name="widget_add">Add a task</string>
+    <string name="widget_open">Open Tally to see your day here.</string>
+    <string name="widget_nothing">Nothing planned today.</string>
+    <string name="widget_status">%1$d of %2$d done</string>
+    <string name="widget_more">%1$d more in Tally</string>
+    <string name="widget_row_todo">%1$s. %2$s. Not done. Tap to mark done.</string>
+    <string name="widget_row_done">%1$s. Done. Tap to undo.</string>
+    <string name="widget_row_open">%1$s. %2$s. Opens Tally.</string>
+    <string name="widget_sample_day">Friday</string>
+    <string name="widget_sample_status">1 of 3 done</string>
+    <string name="widget_sample_1">Stretch</string>
+    <string name="widget_sample_2">Read</string>
+    <string name="widget_sample_2_note">0 of 20 min</string>
+    <string name="widget_sample_3">Buy milk</string>
+</resources>

@@ -8,12 +8,13 @@ export const newTask = (p: Partial<Task>): Task => ({
   listId: null, remind: false, remindBefore: 0, done: false, doneAt: null, nextId: null, monthDay: null, order: Date.now(), ...p,
 })
 
-export function completeTask(t: Task) {
+/** `when` is earlier than now for tasks ticked on the home screen while Tally was closed. */
+export function completeTask(t: Task, when = new Date()) {
   const writes: Write[] = []
   let nextId: string | null = null
   if (t.repeat !== 'none' && t.due) {
     const monthDay = t.repeat === 'monthly' ? (t.monthDay ?? toDate(t.due).getDate()) : null
-    const due = nextDue(t.due, t.repeat, dayOf(new Date(), settingsOf(getState()).dayEnd), monthDay)
+    const due = nextDue(t.due, t.repeat, dayOf(when, settingsOf(getState()).dayEnd), monthDay)
     // Built from the task and date, so finishing it on two phones makes one follow-up, not two.
     nextId = `${t.id.split('~')[0]}~${due}`
     if (getState().tasks.some((x) => x.id === nextId)) nextId = uid()
@@ -23,7 +24,7 @@ export function completeTask(t: Task) {
     }
     writes.push({ coll: 'tasks', id: nextId, data: { ...next } })
   }
-  writes.push({ coll: 'tasks', id: t.id, data: { ...t, done: true, doneAt: Date.now(), nextId } })
+  writes.push({ coll: 'tasks', id: t.id, data: { ...t, done: true, doneAt: +when, nextId } })
   write(...writes)
 }
 

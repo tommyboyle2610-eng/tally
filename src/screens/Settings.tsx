@@ -5,6 +5,7 @@ import { haptic, native, useBack } from '../lib/device'
 import { askForReminders, exactAllowed, notificationsAllowed, openExactSetting } from '../lib/notify'
 import { saveSettings, settingsOf, useStore } from '../lib/store'
 import type { Accent, Settings as S, Theme } from '../lib/types'
+import { pinWidget } from '../lib/widget'
 import { Shape } from '../Scenes'
 import { Chips, Choices, Sheet, toast, Toggle } from '../ui'
 import { timeLabel } from '../lib/dates'
@@ -122,6 +123,10 @@ export function SettingsScreen({ today, onClose, nav }: { today: string; onClose
         </div>
       </section>
       <section className="section stack"><h2>Look</h2><LookPicker value={s} onChange={saveSettings} /></section>
+      {native && <section className="section stack">
+        <h2>Home screen</h2>
+        <div className="empty"><div className="small">See today’s habits and tasks on your home screen, and tick them off there.</div><button className="btn slim" onClick={async () => { if (!(await pinWidget())) toast('Hold an empty spot on your home screen, then choose Widgets') }}>Add the widget</button></div>
+      </section>}
       <section className="section stack">
         <h2>Notifications</h2>
         <div className="setting">

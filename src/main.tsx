@@ -9,6 +9,7 @@ import { App, CrashGuard, restoreLook } from './App'
 import { start } from './lib/cloud'
 import { startNotifications } from './lib/notify'
 import { setErrorHandler } from './lib/store'
+import { startWidget } from './lib/widget'
 import './styles.css'
 import { toast } from './ui'
 
@@ -19,4 +20,5 @@ setErrorHandler((e) => {
 })
 start()
 void startNotifications().catch(console.error)
+void startWidget().catch(console.error)
 createRoot(document.getElementById('root')!).render(<CrashGuard><App /></CrashGuard>)
