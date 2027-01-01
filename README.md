@@ -7,7 +7,7 @@
 
 Tally is an Android app that keeps your to-do list and your habits on one screen, works offline, and comes in five very different themes.
 
-[Run it in two minutes](#quick-start) | [Full setup guide](docs/setup.md) | [Promotional images](docs/promo/README.md)
+[Run it in a browser](#quick-start) | [Full setup guide](docs/setup.md) | [Promotional images](docs/promo/README.md)
 
 <img src="docs/promo/demo.gif" align="right" width="270" alt="Ticking off Gym wakes its character and finishes the day, then the app switches to the Bloc and Comic themes">
 
